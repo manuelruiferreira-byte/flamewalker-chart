@@ -1,0 +1,36 @@
+{
+  "name": "flamewalker-chart",
+  "version": "0.1.0",
+  "description": "Free, open-source market chart: live public candles, 9/55/369 moving averages, Elliott wave interpretations, chart patterns, favorites and a sparse symbolic calendar.",
+  "homepage": "https://github.com/manuelruiferreira-byte/flamewalker-chart#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manuelruiferreira-byte/flamewalker-chart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manuelruiferreira-byte/flamewalker-chart/issues"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build-calendar": "node tools/build-calendar.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "chart",
+    "elliott-wave",
+    "moving-average",
+    "pwa",
+    "open-source"
+  ],
+  "author": "Manuel Rui Ferreira (Flamewalker)",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "astronomy-engine": "^2.1.19"
+  },
+  "type": "module",
+  "private": false
+}

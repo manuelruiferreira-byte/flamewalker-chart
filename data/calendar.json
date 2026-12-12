@@ -1,0 +1,147 @@
+{
+ "schema": "fwce.calendar.v1",
+ "generated_with": "astronomy-engine 2.1.19 (geocentric apparent positions, true ecliptic of date)",
+ "note": "Cultural and symbolic dates only. Not market signals, not forecasts, and never a reason to trade.",
+ "years": {
+  "2026": [
+   {
+    "date": "2026-01-01",
+    "time": null,
+    "tradition": "Numerology (Pythagorean)",
+    "kind": "universal-year",
+    "title": "Universal Year 1 begins",
+    "reason": "2+0+2+6 = 10 → 1, the start of a new nine-year cycle."
+   },
+   {
+    "date": "2026-01-26",
+    "time": "14:31",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "ingress",
+    "title": "Neptune enters Aries",
+    "reason": "Neptune moves into Aries; an outer planet changes sign only every 14 years."
+   },
+   {
+    "date": "2026-02-03",
+    "time": "20:01",
+    "tradition": "BaZi (Chinese Four Pillars)",
+    "kind": "year-pillar",
+    "title": "Li Chun: Bing Wu (Fire Horse) year begins",
+    "reason": "The Sun reaches 315° (Li Chun, 04 Feb in Beijing), when the Four Pillars year changes to Bing Wu."
+   },
+   {
+    "date": "2026-02-14",
+    "time": "00:40",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "ingress",
+    "title": "Saturn enters Aries",
+    "reason": "Saturn moves into Aries; an outer planet changes sign only every 2–3 years."
+   },
+   {
+    "date": "2026-02-17",
+    "time": "12:11",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "eclipse",
+    "title": "Annular solar eclipse",
+    "reason": "A annular solar eclipse: the Moon covers the centre of the Sun along a narrow track, a major eclipse in every astrological tradition."
+   },
+   {
+    "date": "2026-02-20",
+    "time": "18:29",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "conjunction",
+    "title": "Saturn–Neptune conjunction",
+    "reason": "Saturn and Neptune meet at 1° Aries; this pair aligns only once every few decades."
+   },
+   {
+    "date": "2026-03-03",
+    "time": "11:33",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "eclipse",
+    "title": "Total lunar eclipse",
+    "reason": "The full Moon passes completely through Earth’s shadow, visible from a whole night-side hemisphere."
+   },
+   {
+    "date": "2026-04-26",
+    "time": "01:01",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "ingress",
+    "title": "Uranus enters Gemini",
+    "reason": "Uranus moves into Gemini; an outer planet changes sign only every 7 years."
+   },
+   {
+    "date": "2026-06-30",
+    "time": "05:56",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "ingress",
+    "title": "Jupiter enters Leo",
+    "reason": "Jupiter moves into Leo; an outer planet changes sign only every year."
+   },
+   {
+    "date": "2026-08-12",
+    "time": "17:45",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "eclipse",
+    "title": "Total solar eclipse",
+    "reason": "A total solar eclipse: the Moon covers all of the Sun along a narrow track, a major eclipse in every astrological tradition."
+   },
+   {
+    "date": "2026-11-11",
+    "time": null,
+    "tradition": "Numerology (Pythagorean)",
+    "kind": "gateway",
+    "title": "11/11 gateway",
+    "reason": "The date repeats the master number 11, the most widely observed symbolic date in numerology."
+   }
+  ],
+  "2027": [
+   {
+    "date": "2027-01-01",
+    "time": null,
+    "tradition": "Numerology (Pythagorean)",
+    "kind": "universal-year",
+    "title": "Universal Year 11 begins",
+    "reason": "2+0+2+7 = 11, a master number kept unreduced."
+   },
+   {
+    "date": "2027-02-04",
+    "time": "01:46",
+    "tradition": "BaZi (Chinese Four Pillars)",
+    "kind": "year-pillar",
+    "title": "Li Chun: Ding Wei (Fire Goat) year begins",
+    "reason": "The Sun reaches 315° (Li Chun, 04 Feb in Beijing), when the Four Pillars year changes to Ding Wei."
+   },
+   {
+    "date": "2027-02-06",
+    "time": "15:59",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "eclipse",
+    "title": "Annular solar eclipse",
+    "reason": "A annular solar eclipse: the Moon covers the centre of the Sun along a narrow track, a major eclipse in every astrological tradition."
+   },
+   {
+    "date": "2027-07-26",
+    "time": "04:45",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "ingress",
+    "title": "Jupiter enters Virgo",
+    "reason": "Jupiter moves into Virgo; an outer planet changes sign only every year."
+   },
+   {
+    "date": "2027-08-02",
+    "time": "10:06",
+    "tradition": "Astrology (Western, tropical)",
+    "kind": "eclipse",
+    "title": "Total solar eclipse",
+    "reason": "A total solar eclipse: the Moon covers all of the Sun along a narrow track, a major eclipse in every astrological tradition."
+   },
+   {
+    "date": "2027-11-11",
+    "time": null,
+    "tradition": "Numerology (Pythagorean)",
+    "kind": "gateway",
+    "title": "11/11 gateway",
+    "reason": "The repeated master number 11 falls inside a Universal Year 11."
+   }
+  ]
+ }
+}

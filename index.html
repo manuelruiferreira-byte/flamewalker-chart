@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flamewalker Chart</title>
+<meta name="description" content="Free, open-source market chart: live public candles, the 9/55/369 moving averages, Elliott wave interpretations, chart patterns, favorites and a sparse symbolic calendar. No account, no tracking.">
+<meta name="theme-color" content="#0b0e14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://data-api.binance.vision https://api.binance.com https://fapi.binance.com wss://data-stream.binance.vision wss://stream.binance.com:9443 wss://fstream.binance.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <button class="inst" id="instBtn" aria-label="Change instrument">
+    <span class="sym" id="sym">BTC<span class="q">/USDT</span></span>
+    <span class="venue" id="venue">Spot</span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <div class="px">
+    <span class="price" id="price">&mdash;</span>
+    <span class="chg" id="chg"></span>
+  </div>
+  <button class="fresh" id="fresh" aria-live="polite">Loading</button>
+  <button class="star" id="star" aria-pressed="false" aria-label="Add to favorites">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+  </button>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button data-view="chart" aria-current="page">Chart</button>
+    <button data-view="fav">Favorites</button>
+    <button data-view="cal">Calendar</button>
+    <button data-view="about">About</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view chart-view" id="view-chart">
+    <div class="bar">
+      <div class="seg" id="tfs" role="group" aria-label="Timeframe"></div>
+      <span class="ohlc" id="ohlc"></span>
+      <button class="layers-btn" id="layersBtn" aria-haspopup="dialog">Layers</button>
+    </div>
+    <div class="stage">
+      <canvas id="cv" tabindex="0" aria-label="Price chart. Drag to pan, pinch or scroll to zoom, double tap to reset."></canvas>
+      <div class="notice" id="notice" hidden></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="view" id="view-fav" hidden>
+    <div class="pane">
+      <div class="pane-head">
+        <h1>Favorites</h1>
+        <button class="ghost" id="favEdit" aria-pressed="false">Edit</button>
+      </div>
+      <p class="sub">Saved in this browser only. Tap a row to open its chart.</p>
+      <ul class="favs" id="favList"></ul>
+      <form class="add" id="favAdd">
+        <input id="favSym" placeholder="Symbol, e.g. SOLUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Symbol">
+        <select id="favVenue" aria-label="Venue"></select>
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p class="sub" id="favNote"></p>
+    </div>
+  </section>
+
+  <section class="view" id="view-cal" hidden>
+    <div class="pane">
+      <div class="pane-head">
+        <h1>Calendar</h1>
+        <div class="seg" id="calYears" role="group" aria-label="Year"></div>
+      </div>
+      <p class="sub">A few major world transits and symbolic dates from astrology, BaZi and numerology, each with the reason it was chosen. Cultural dates only: not market signals and never a forecast.</p>
+      <ol class="cal" id="calList"></ol>
+    </div>
+  </section>
+
+  <section class="view" id="view-about" hidden>
+    <div class="pane prose">
+      <h1>Flamewalker Chart</h1>
+      <p class="lead">A free, open-source market chart. No account, no tracking, no paid data. Your settings stay in this browser.</p>
+      <h2>Data</h2>
+      <p id="aboutData"></p>
+      <ul class="legend-list">
+        <li><b class="dot live"></b><b>Live</b> candles stream from the exchange.</li>
+        <li><b class="dot stale"></b><b>Delayed</b> or <b>stale</b>: no update for a while; the time since the last update is shown.</li>
+        <li><b class="dot off"></b><b>Offline</b>: the exchange is unreachable; the last candles stay on screen, marked.</li>
+        <li><b class="dot sample"></b><b>Sample data</b>: synthetic candles for trying the app offline. Not market data.</li>
+      </ul>
+      <h2>What the overlays mean</h2>
+      <p><b class="k369">369 average.</b> The 9, 55 and 369 moving averages, with diamonds where 9 or 55 crosses 369 on a closed candle. The idea that these crossings, and large extensions away from 369, can mark major moves is the author&rsquo;s research hypothesis. It is shown to study, not to predict.</p>
+      <p><b>Elliott count and targets.</b> An automatic count of past swings with the textbook rules checked. Counts and their projected targets are interpretations, not forecasts or guarantees, and stop applying once the invalidation level trades.</p>
+      <p><b>Patterns.</b> Classic chart patterns found on the same swings, with measured-move targets. Geometry only.</p>
+      <p><b>Signals.</b> Read-only signals from an optional feed placed beside the app (see the README). Each shows its source and how old it is. This app never places orders.</p>
+      <h2>Your data</h2>
+      <p>Favorites and settings live in this browser&rsquo;s storage. Export them to move to another device.</p>
+      <div class="row"><button class="ghost" id="exportBtn">Export settings</button><label class="ghost file">Import settings<input type="file" id="importFile" accept="application/json"></label></div>
+      <p class="sub" id="ioNote"></p>
+      <h2>Licence and credit</h2>
+      <p id="aboutLicence">Created by Manuel Rui Ferreira (Flamewalker) and contributors. Open source; see LICENSE and NOTICE in the source.</p>
+      <p class="sub">Support is optional and never unlocks features. No donation provider is configured in this build.</p>
+      <p class="sub">Not financial advice. Markets are risky; past patterns do not repeat on command.</p>
+      <p class="sub" id="build"></p>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="layers" role="dialog" aria-modal="true" aria-labelledby="layersTitle" hidden>
+  <div class="sheet-card">
+    <div class="pane-head"><h2 id="layersTitle">Layers</h2><button class="ghost" data-close>Done</button></div>
+    <div class="toggles" id="toggles"></div>
+  </div>
+</div>
+
+<div class="sheet" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+  <div class="sheet-card">
+    <div class="pane-head"><h2 id="pickerTitle">Instrument</h2><button class="ghost" data-close>Close</button></div>
+    <form class="add" id="pickForm">
+      <input id="pickSym" placeholder="Symbol, e.g. ETHUSDT" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Symbol">
+      <select id="pickVenue" aria-label="Venue"></select>
+      <button class="primary" type="submit">Open</button>
+    </form>
+    <button class="ghost wide" id="pickSample">Use sample data (synthetic, offline)</button>
+    <ul class="favs compact" id="pickFavs"></ul>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
